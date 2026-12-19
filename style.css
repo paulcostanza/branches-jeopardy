@@ -47,6 +47,24 @@ button {
     font-size: 3.7em;
 }
 
+/**************************** P O I N T | T I T L E S ****************************/
+
+.correct {
+    background-color: rgb(10, 180, 134);
+    cursor: auto;
+}
+
+.incorrect {
+    background-color: rgb(244, 63, 94);
+    cursor: auto;
+}
+
+.correct:hover,
+.incorrect:hover {
+    /* cancels the font-size from growing */
+    font-size: 2.4em;
+}
+
 /****************************** S C O R E | C A R D ******************************/
 
 dialog {
