@@ -1,7 +1,10 @@
 const questions = document.querySelectorAll('.questions')
 
 const correctIncorrectModal = document.getElementById('correct-incorrect-modal')
+const correctIncorrectModalHeader = document.querySelector('.correct-incorrect-modal-header')
 const closeModalBtn = document.querySelector('.close-btn')
+const h2 = document.createElement('h2')
+let dataRow
 
 let uiScore = document.getElementById('score')
 let correct = document.getElementById('correct-btn')
@@ -16,19 +19,18 @@ uiScore.textContent = score
 
 
 questions.forEach(question => {
-    question.addEventListener('click', () => {
+    question.addEventListener('click', (e) => {
+        dataRow = e.currentTarget.dataset.row
+
+        let categoryName = getCategoryName(dataRow)
+
+        h2.textContent = 'For ' + question.textContent + ' points from ' + categoryName + '... '
+        correctIncorrectModalHeader.prepend(h2)
+
         correctIncorrectModal.showModal()
         currentQuestion = question
 
         possiblePoints = Number(question.textContent)
-
-        // currentQuestion.classList.add('correct'
-
-        // console.log(currentQuestion)
-
-        closeModalBtn.addEventListener('click', () => {
-            correctIncorrectModal.close()
-        })
     })
 })
 
@@ -46,3 +48,20 @@ incorrect.addEventListener('click', () => {
     correctIncorrectModal.close()
     uiScore.textContent = score
 })
+
+closeModalBtn.addEventListener('click', () => {
+    correctIncorrectModal.close()
+})
+
+const getCategoryName = (dataRow) => {
+    const allCategories = document.querySelectorAll('.col-title')
+    let text = ''
+
+    allCategories.forEach(category => {
+        if (category.dataset.row === dataRow) {
+            text = category.textContent
+        }
+    })
+
+    return text
+}

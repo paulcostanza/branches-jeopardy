@@ -47,6 +47,13 @@ button {
     font-size: 3.7em;
 }
 
+/************************* C A T E G O R Y | T I T L E S *************************/
+
+.col-title {
+    /* when title is long it no longer centers, so I need this */
+    text-align: center;
+}
+
 /**************************** P O I N T | T I T L E S ****************************/
 
 .correct {
@@ -67,11 +74,14 @@ button {
 
 /****************************** S C O R E | C A R D ******************************/
 
+
+/***************** C O R R E C T | I N C O R R E C T | M O D A L *****************/
+
 dialog {
     border: none;
     border-radius: 8px;
     padding: 24px;
-    width: 300px;
+    /* width: 300px; */
     background: #fff;
     color: #111;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
