@@ -14,9 +14,111 @@
 </head>
 
 <body>
-    <h1>My Project</h1>
-    <h2>Hello</h2>
 
+    <div class="table">
+        <div class="thead">
+            <div class="tr">
+                <div class="th col-title">Title # 1</div>
+                <div class="th col-title">Title # 2</div>
+                <div class="th col-title">Title # 3</div>
+                <div class="th col-title">Title # 4</div>
+                <div class="th col-title">Title # 5</div>
+                <div class="th col-title">Title # 6</div>
+                <div class="th col-title">Title # 7</div>
+            </div>
+        </div>
+        <div class="tbody">
+            <!------------- 100 ------------->
+            <div class="tr">
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+                <button>
+                    <div class="td questions">100</div>
+                </button>
+            </div>
+            <!------------- 200 ------------->
+            <div class="tr">
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+                <button>
+                    <div class="td questions">200</div>
+                </button>
+            </div>
+            <!------------- 1000 ------------->
+            <div class="tr">
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+                <button>
+                    <div class="td questions">1000</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="score-card">
+        <p>Total score: <span id="score"></span></p>
+    </div>
+
+    <dialog id="correct-incorrect-modal">
+        <div class="correct-incorrect-modal-header">
+            <h2>For 100 points from title...</h2>
+            <button class="close-btn">&times;</button>
+
+        </div>
+        <div id="correct-incorrect-btns">
+            <button id="correct-btn"><span>Correct</span><span class="symbol">&#10003;</span></button>
+            <button id="incorrect-btn"><span>Incorrect</span><span class="symbol">&times;</span></button>
+        </div>
+
+    </dialog>
 
     <script src="script.js" async defer></script>
 </body>

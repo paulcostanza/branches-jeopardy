@@ -1,22 +1,119 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&family=Roboto:wght@400;700&family=Unica+One&display=swap');
 
-* {
-    box-sizing: border-box;
-}
-
 body {
     font-family: 'Roboto', sans-serif;
-    margin: 0;
+    background: RGBA(14, 165, 233, 0.5);
+    background: linear-gradient(173deg, rgba(14, 165, 233, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
 
-    /* hides scroll bar if it is needed */
+/*********************************** T A B L E ***********************************/
+
+.table {
+    width: 100%;
+    margin: auto;
+}
+
+.tr {
+    display: flex;
+    flex-direction: row;
+}
+
+.th,
+.td {
+    border: 1px solid black;
+    border-radius: 3px;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1px;
+}
+
+button {
+    all: unset;
+    cursor: pointer;
+}
+
+
+
+.questions {
+    font-size: 2.4em;
+    transition: font-size 0.7s cubic-bezier(0.16, 0.1, 0.3, 1.5);
+
+}
+
+.questions:hover {
+    font-size: 3.7em;
+}
+
+/****************************** S C O R E | C A R D ******************************/
+
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 24px;
+    width: 300px;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+    backdrop-filter: blur(3px);
+}
+
+/* Header and close button layout */
+.correct-incorrect-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.correct-incorrect-modal-header h2 {
+    margin: auto;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: red;
+    transition: color 0.8s ease, background-color 0.8s ease;
+}
+
+.close-btn:hover {
+    color: white;
+    background-color: red;
+}
+
+/* don't need this but good practice! */
+html:has(dialog[open]) {
     overflow: hidden;
+}
 
-    /* display, flex-direction, and align-items center the project horizontally*/
+#correct-incorrect-btns {
     display: flex;
     flex-direction: column;
-    align-items: center;
+}
 
-    /* justify-content and height center the project vertically */
-    justify-content: center;
-    height: 100vh;
+#correct-btn,
+#incorrect-btn {
+    text-align: center;
+    border: 1px solid black;
+    width: 50%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
 }
