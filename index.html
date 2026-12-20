@@ -18,14 +18,12 @@
     <div class="table">
         <div class="thead">
             <div class="tr category-name-container">
-                <div class="th col-title" data-row="1">Super long test title for the sake of ridiculousness: Glamour
-                    Do's and Don'ts</div>
-                <div class="th col-title" data-row="2">Title # 2</div>
-                <div class="th col-title" data-row="3">Title # Fart</div>
-                <div class="th col-title" data-row="4">Title # 4</div>
-                <div class="th col-title" data-row="5">Title # 5</div>
-                <div class="th col-title" data-row="6">Title # 6</div>
-                <div class="th col-title" data-row="7">Title # 7</div>
+                <div class="th col-title" data-row="1" id="title-1">? ? ?</div>
+                <div class="th col-title" data-row="2" id="title-2">? ? ?</div>
+                <div class="th col-title" data-row="3" id="title-3">? ? ?</div>
+                <div class="th col-title" data-row="4" id="title-4">? ? ?</div>
+                <div class="th col-title" data-row="5" id="title-5">? ? ?</div>
+                <div class="th col-title" data-row="6" id="title-6">? ? ?</div>
             </div>
         </div>
         <div class="tbody">
@@ -49,9 +47,6 @@
                 <button>
                     <div class="td questions" data-row="6">100</div>
                 </button>
-                <button>
-                    <div class="td questions" data-row="7">100</div>
-                </button>
             </div>
             <!------------- 200 ------------->
             <div class="tr">
@@ -73,8 +68,68 @@
                 <button>
                     <div class="td questions" data-row="6">200</div>
                 </button>
+            </div>
+            <!------------- 400 ------------->
+            <div class="tr">
                 <button>
-                    <div class="td questions" data-row="7">200</div>
+                    <div class="td questions " data-row="1">400</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="2">400</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="3">400</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="4">400</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="5">400</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="6">400</div>
+                </button>
+            </div>
+            <!------------- 600 ------------->
+            <div class="tr">
+                <button>
+                    <div class="td questions " data-row="1">600</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="2">600</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="3">600</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="4">600</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="5">600</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="6">600</div>
+                </button>
+            </div>
+            <!------------- 800 ------------->
+            <div class="tr">
+                <button>
+                    <div class="td questions " data-row="1">800</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="2">800</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="3">800</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="4">800</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="5">800</div>
+                </button>
+                <button>
+                    <div class="td questions" data-row="6">800</div>
                 </button>
             </div>
             <!------------- 1000 ------------->
@@ -97,9 +152,6 @@
                 <button>
                     <div class="td questions" data-row="6">1000</div>
                 </button>
-                <button>
-                    <div class="td questions" data-row="7">1000</div>
-                </button>
             </div>
         </div>
     </div>
@@ -118,6 +170,43 @@
             <button id="correct-btn"><span>Correct</span><span class="symbol">&#10003;</span></button>
             <button id="incorrect-btn"><span>Incorrect</span><span class="symbol">&times;</span></button>
         </div>
+
+    </dialog>
+
+    <!-- Host game setup modal -->
+    <!-- Need to limit the chars in a title to 77 chars -->
+    <dialog id="host-modal">
+        <div class="host-modal-header">
+            <h2>Welcome to Jeopardy!</h2>
+        </div>
+        <form id="host-modal-form">
+            <div class="input">
+                <label for="category-1">Category #1</label>
+                <input type="text" id="category-1" />
+            </div>
+            <div class="input">
+                <label for="category-2">Category #2</label>
+                <input type="text" id="category-2" />
+            </div>
+            <div class="input">
+                <label for="category-3">Category #3</label>
+                <input type="text" id="category-3" />
+            </div>
+            <div class="input">
+                <label for="category-4">Category #4</label>
+                <input type="text" id="category-4" />
+            </div>
+            <div class="input">
+                <label for="category-5">Category #5</label>
+                <input type="text" id="category-5" />
+            </div>
+            <div class="input">
+                <label for="category-6">Category #6</label>
+                <input type="text" id="category-6" />
+            </div>
+
+            <button type="submit" id="start-game">Start game!</button>
+        </form>
 
     </dialog>
 

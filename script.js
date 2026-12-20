@@ -17,6 +17,31 @@ let currentQuestion
 
 uiScore.textContent = score
 
+// Host modal setup
+const hostModal = document.getElementById('host-modal')
+const hostModalForm = document.getElementById('host-modal-form')
+let titleOne = document.getElementById('title-1')
+let titleTwo = document.getElementById('title-2')
+let titleThree = document.getElementById('title-3')
+let titleFour = document.getElementById('title-4')
+let titleFive = document.getElementById('title-5')
+let titleSix = document.getElementById('title-6')
+
+hostModal.showModal()
+
+hostModalForm.addEventListener('submit', e => {
+    e.preventDefault()
+
+    titleOne.textContent = document.getElementById('category-1').value
+    titleTwo.textContent = document.getElementById('category-2').value
+    titleThree.textContent = document.getElementById('category-3').value
+    titleFour.textContent = document.getElementById('category-4').value
+    titleFive.textContent = document.getElementById('category-5').value
+    titleSix.textContent = document.getElementById('category-6').value
+
+    hostModal.close()
+})
+
 
 questions.forEach(question => {
     question.addEventListener('click', (e) => {

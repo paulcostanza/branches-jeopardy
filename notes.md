@@ -15,6 +15,7 @@ Point titles
 - need an undo button when title is green/red
     - hover over card and the message "Undo?" appears
     - if you click it the points get undone to the score, and the classes 'correct' and 'incorrect' are removed
+- if caetory is finished, dark out the category tile title
 
 Score card 
 - shows...
