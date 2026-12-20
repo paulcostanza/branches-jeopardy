@@ -3,7 +3,7 @@
 body {
     font-family: 'Roboto', sans-serif;
     background: RGBA(14, 165, 233, 0.5);
-    background: linear-gradient(173deg, rgba(14, 165, 233, 1) 0%, rgba(255, 255, 255, 1) 100%);
+    background: linear-gradient(173deg, rgba(14, 165, 233, 1)20%, rgba(255, 255, 255, 1) 100%);
 }
 
 /*********************************** T A B L E ***********************************/
@@ -20,14 +20,12 @@ body {
 
 .th,
 .td {
-    border: 1px solid black;
-    border-radius: 3px;
     width: 150px;
     height: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 1px;
+    margin: 2px;
 }
 
 button {
@@ -47,22 +45,39 @@ button {
     font-size: 3.7em;
 }
 
-/************************* C A T E G O R Y | T I T L E S *************************/
+/*********************************** T I L E S ***********************************/
+.th,
+.td {
+    /* background: rgba(30, 30, 30, 0.025); */
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.35) 0%,
+            rgba(255, 255, 255, 0.12) 100%);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+    border-radius: 16px;
+
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/************************** C A T E G O R Y | T I L E S **************************/
 
 .col-title {
     /* when title is long it no longer centers, so I need this */
     text-align: center;
 }
 
-/**************************** P O I N T | T I T L E S ****************************/
+/***************************** P O I N T | T I L E S *****************************/
 
 .correct {
-    background-color: rgb(10, 180, 134);
+    background-color: rgba(10, 180, 134, 0.9);
     cursor: auto;
 }
 
 .incorrect {
-    background-color: rgb(244, 63, 94);
+    background-color: rgba(244, 63, 94, 0.9);
     cursor: auto;
 }
 
