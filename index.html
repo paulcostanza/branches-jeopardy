@@ -49,7 +49,7 @@
                 </button>
             </div>
             <!------------- 200 ------------->
-            <div class="tr">
+            <!-- <div class="tr">
                 <button>
                     <div class="td questions " data-row="1">200</div>
                 </button>
@@ -68,9 +68,9 @@
                 <button>
                     <div class="td questions" data-row="6">200</div>
                 </button>
-            </div>
+            </div> -->
             <!------------- 400 ------------->
-            <div class="tr">
+            <!-- <div class="tr">
                 <button>
                     <div class="td questions " data-row="1">400</div>
                 </button>
@@ -89,9 +89,9 @@
                 <button>
                     <div class="td questions" data-row="6">400</div>
                 </button>
-            </div>
+            </div> -->
             <!------------- 600 ------------->
-            <div class="tr">
+            <!-- <div class="tr">
                 <button>
                     <div class="td questions " data-row="1">600</div>
                 </button>
@@ -110,9 +110,9 @@
                 <button>
                     <div class="td questions" data-row="6">600</div>
                 </button>
-            </div>
+            </div> -->
             <!------------- 800 ------------->
-            <div class="tr">
+            <!-- <div class="tr">
                 <button>
                     <div class="td questions " data-row="1">800</div>
                 </button>
@@ -131,7 +131,7 @@
                 <button>
                     <div class="td questions" data-row="6">800</div>
                 </button>
-            </div>
+            </div> -->
             <!------------- 1000 ------------->
             <div class="tr">
                 <button>
@@ -182,33 +182,62 @@
         <form id="host-modal-form">
             <div class="input">
                 <label for="category-1">Category #1</label>
-                <input type="text" id="category-1" />
+                <input type="text" id="category-1" size="47" />
             </div>
             <div class="input">
                 <label for="category-2">Category #2</label>
-                <input type="text" id="category-2" />
+                <input type="text" id="category-2" size="47" />
             </div>
             <div class="input">
                 <label for="category-3">Category #3</label>
-                <input type="text" id="category-3" />
+                <input type="text" id="category-3" size="47" />
             </div>
             <div class="input">
                 <label for="category-4">Category #4</label>
-                <input type="text" id="category-4" />
+                <input type="text" id="category-4" size="47" />
             </div>
             <div class="input">
                 <label for="category-5">Category #5</label>
-                <input type="text" id="category-5" />
+                <input type="text" id="category-5" size="47" />
             </div>
             <div class="input">
                 <label for="category-6">Category #6</label>
-                <input type="text" id="category-6" />
+                <input type="text" id="category-6" size="47" />
             </div>
 
-            <button type="submit" id="start-game">Start game!</button>
+            <button type="submit" id="start-game">Start Game</button>
         </form>
 
     </dialog>
+
+    <dialog id="final-jeopardy-modal">
+        <div class="correct-incorrect-modal-header">
+            <h2>Final Jeopardy!</h2>
+            <h3>How many points do you want to wager?</h3>
+        </div>
+
+        <form>
+            <label for="wager">Wager between 0 - 1000</label>
+            <input id="wager-range" type="range" min="0" max="5000" step="100" value="0" />
+            <input id="wager-exact" type="number" min="0" max="5000" step="100" value="0" />
+            <p id="wage-error" class="wage-error" hidden>Please enter a number between 0 and 100, or use th slider.</p>
+
+            <button type="submit">Start the show!</button>
+        </form>
+    </dialog>
+
+    <dialog id="final-jeopardy-quesiton-modal">
+        <div class="final-jeopardy-question-header">
+            <h2>Final Jeopardy</h2>
+            <!-- <h2>For 100 points...</h2> -->
+
+        </div>
+        <div id="correct-incorrect-btns">
+            <button id="correct-btn"><span>Correct</span><span class="symbol">&#10003;</span></button>
+            <button id="incorrect-btn"><span>Incorrect</span><span class="symbol">&times;</span></button>
+        </div>
+    </dialog>
+
 
     <script src="script.js" async defer></script>
 </body>

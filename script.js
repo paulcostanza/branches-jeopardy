@@ -27,6 +27,13 @@ let titleFour = document.getElementById('title-4')
 let titleFive = document.getElementById('title-5')
 let titleSix = document.getElementById('title-6')
 
+let countdownToFinalJeopardy = 2 // should be 30
+const finalJeopardyModal = document.getElementById('final-jeopardy-modal')
+const finalJeopardyQuestionModal = document.getElementById('final-jeopardy-quesiton-modal')
+
+
+
+// website is loaded starts here
 hostModal.showModal()
 
 hostModalForm.addEventListener('submit', e => {
@@ -65,6 +72,7 @@ correct.addEventListener('click', () => {
     currentQuestion.classList.add('correct')
     correctIncorrectModal.close()
     uiScore.textContent = score
+    checkCountdown()
 })
 
 incorrect.addEventListener('click', () => {
@@ -72,6 +80,7 @@ incorrect.addEventListener('click', () => {
     currentQuestion.classList.add('incorrect')
     correctIncorrectModal.close()
     uiScore.textContent = score
+    checkCountdown()
 })
 
 closeModalBtn.addEventListener('click', () => {
@@ -89,4 +98,55 @@ const getCategoryName = (dataRow) => {
     })
 
     return text
+}
+
+const checkCountdown = () => {
+    countdownToFinalJeopardy--
+
+    if (countdownToFinalJeopardy === 0) {
+        console.log("It's time for final Jeopardy!")
+        finalJeopardyModal.showModal()
+    }
+}
+
+const wageRange = document.getElementById('wager-range')
+const wageExact = document.getElementById('wager-exact')
+const wageError = document.getElementById('wage-error')
+
+const minBet = 0
+const maxBet = Number(wageExact.max)
+
+wageRange.addEventListener("input", () => {
+    wageExact.value = wageRange.value
+    clearError()
+})
+
+wageExact.addEventListener("input", () => {
+    wageRange.value = wageExact.value
+})
+
+finalJeopardyModal.addEventListener('submit', e => {
+    e.preventDefault()
+
+    const currWage = Number(wageExact.value)
+
+    if (currWage < minBet || currWage > maxBet) {
+        showError()
+    } else {
+        // launch question
+        finalJeopardyModal.close()
+        finalJeopardyQuestionModal.showModal()
+    }
+})
+
+const showError = () => {
+    wageError.textContent = `Wage must be between 0 and ${maxBet}.`
+    wageError.hidden = false
+    wageError.classList.add('invalid')
+
+}
+
+const clearError = () => {
+    wageError.hidden = true
+    wageError.classList.remove('invalid')
 }
