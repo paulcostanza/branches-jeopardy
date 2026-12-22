@@ -27,7 +27,7 @@ let titleFour = document.getElementById('title-4')
 let titleFive = document.getElementById('title-5')
 let titleSix = document.getElementById('title-6')
 
-let countdownToFinalJeopardy = 2 // should be 30
+let countdownToFinalJeopardy = 2 // should be 30 tiles w/ max score of 17,800
 const finalJeopardyModal = document.getElementById('final-jeopardy-modal')
 const finalJeopardyQuestionModal = document.getElementById('final-jeopardy-quesiton-modal')
 
