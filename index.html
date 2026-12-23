@@ -164,7 +164,7 @@
                 <p id="score"></p>
             </div>
 
-            <button id="full-screen"></button>
+            <button id="full-screen-in-total-score" class="full-screen"></button>
         </div>
 
     </div>
@@ -259,12 +259,14 @@
 
     <dialog id="game-over-modal" class="game-over-modal">
         <h2>Game Over</h2>
-        <h3>Final Score: <span id="final-score"></span></h3>
+        <h3 class="final-score">Final Score: <span id="final-score"></span></h3>
 
         <button id="play-again">Play again?</button>
+        <button id="full-screen-in-game-over" class="full-screen full-screen-in-game-over" hidden>Exit
+            full-screen?</button>
     </dialog>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@4.6.0/tsparticles.confetti.bundle.min.js"></script>
     <script src="script.js" async defer></script>
 </body>
 

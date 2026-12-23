@@ -3,7 +3,8 @@
 body {
     font-family: 'Roboto', sans-serif;
     background: RGBA(14, 165, 233, 0.5);
-    background: linear-gradient(173deg, rgba(14, 165, 233, 1)20%, rgba(255, 255, 255, 1) 100%);
+    /* background: rgba(14, 165, 233, 1); */
+    background: linear-gradient(180deg, rgba(14, 165, 233, 1) 50%, rgba(14, 165, 233, 0.6) 100%);
     overflow: hidden;
 }
 
@@ -77,6 +78,7 @@ button {
 .col-title {
     /* when title is long it no longer centers, so I need this */
     text-align: center;
+    font-size: 1.5em;
 }
 
 /***************************** P O I N T | T I L E S *****************************/
@@ -286,11 +288,48 @@ input.invalid {
 
 
 /* full screen */
+.full-screen {
+    width: 80%;
+    font-size: 0.75em;
+    border-radius: 13px;
+    transition: color 0.5s, background-color 0.5s;
+
+}
 
 .enter-full-screen {
+    color: rgba(10, 180, 134, 0.9);
+}
+
+.enter-full-screen:hover {
+    color: white;
     background-color: rgba(10, 180, 134, 0.9);
 }
 
 .exit-full-screen {
+    color: rgba(244, 63, 94, 0.9);
+}
+
+.exit-full-screen:hover {
+    color: white;
     background-color: rgba(244, 63, 94, 0.9);
+}
+
+.full-screen-in-game-over {
+    color: rgba(244, 63, 94, 0.9);
+    font-size: 1.2em;
+}
+
+.full-screen-in-game-over:hover {
+    color: white;
+    background-color: rgba(244, 63, 94, 0.9);
+}
+
+button[hidden] {
+    display: none !important;
+}
+
+h3 {
+    text-align: center;
+    font-size: 3em;
+    font-style: italic;
 }

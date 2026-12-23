@@ -27,7 +27,7 @@ let titleFour = document.getElementById('title-4')
 let titleFive = document.getElementById('title-5')
 let titleSix = document.getElementById('title-6')
 
-let countdownToFinalJeopardy = 30 // should be 30 tiles w/ max score of 17,800
+let countdownToFinalJeopardy = 2 // should be 36 for the 36 tiles
 const finalJeopardyModal = document.getElementById('final-jeopardy-modal')
 const dataFromForm = document.getElementById('data-from-form')
 let currWage = 0
@@ -155,6 +155,10 @@ finalJeopardyModal.addEventListener('submit', e => {
         h3.textContent = `For ${currWage} points...`
         finalJeopardyQuestionHeader.append(h3)
 
+        if (document.fullscreenElement) {
+            fullScreenGameOver.hidden = false
+        }
+
         finalJeopardyQuestionModal.showModal()
         finalJeopardyWage = currWage
     }
@@ -166,7 +170,13 @@ finalJeopardyCorrectBtn.addEventListener('click', () => {
     finalScore.textContent = score
     gameOverModal.showModal()
 
+
+    if (score > 0) {
+        confetti()
+    }
+
     console.log(gameOverModal)
+
 
 })
 
@@ -175,7 +185,14 @@ finalJeopardyIncorrectBtn.addEventListener('click', () => {
     // add modal for final score
     finalJeopardyQuestionModal.close()
     finalScore.textContent = score
+
+    if (score > 0) {
+        confetti()
+    }
+
     gameOverModal.showModal()
+
+
 })
 
 // This is an old function that is no longer applicable
@@ -202,7 +219,7 @@ playAgain.addEventListener('click', () => {
     uiScore.textContent = 0
     score = 0
 
-    countdownToFinalJeopardy = 2 // change this for final board
+    countdownToFinalJeopardy = 36 // change this for final board
 
     questions.forEach(question => {
         question.classList.remove('correct')
@@ -213,7 +230,8 @@ playAgain.addEventListener('click', () => {
     hostModal.showModal()
 })
 
-const fullScreen = document.getElementById('full-screen')
+const fullScreen = document.getElementById('full-screen-in-total-score')
+const fullScreenGameOver = document.getElementById('full-screen-in-game-over')
 fullScreen.textContent = 'Enter full-screen'
 fullScreen.classList.add('enter-full-screen')
 
@@ -231,4 +249,9 @@ fullScreen.addEventListener('click', () => {
         fullScreen.classList.add('enter-full-screen')
         fullScreen.classList.remove('exit-full-screen')
     }
+})
+
+fullScreenGameOver.addEventListener('click', () => {
+    document.exitFullscreen()
+    fullScreenGameOver.hidden = true
 })
