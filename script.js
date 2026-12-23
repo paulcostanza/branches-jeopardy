@@ -27,7 +27,7 @@ let titleFour = document.getElementById('title-4')
 let titleFive = document.getElementById('title-5')
 let titleSix = document.getElementById('title-6')
 
-let countdownToFinalJeopardy = 2 // should be 36 for the 36 tiles
+let countdownToFinalJeopardy = 36 // should be 36 for the 36 tiles
 const finalJeopardyModal = document.getElementById('final-jeopardy-modal')
 const dataFromForm = document.getElementById('data-from-form')
 let currWage = 0
