@@ -27,11 +27,23 @@ let titleFour = document.getElementById('title-4')
 let titleFive = document.getElementById('title-5')
 let titleSix = document.getElementById('title-6')
 
-let countdownToFinalJeopardy = 2 // should be 30 tiles w/ max score of 17,800
+let countdownToFinalJeopardy = 30 // should be 30 tiles w/ max score of 17,800
 const finalJeopardyModal = document.getElementById('final-jeopardy-modal')
+const dataFromForm = document.getElementById('data-from-form')
+let currWage = 0
+
+// Calculate final jeopardy wage
+const wageRange = document.getElementById('wager-range')
+const wageExact = document.getElementById('wager-exact')
+const wageError = document.getElementById('wage-error')
+const minBet = 0
+let maxBet = 0
+let finalJeopardyWage = 0
+
 const finalJeopardyQuestionModal = document.getElementById('final-jeopardy-quesiton-modal')
-
-
+const finalJeopardyQuestionHeader = document.querySelector('.final-jeopardy-question-header')
+const finalJeopardyCorrectBtn = document.getElementById('final-jeopardy-correct-btn')
+const finalJeopardyIncorrectBtn = document.getElementById('final-jeopardy-incorrect-btn')
 
 // website is loaded starts here
 hostModal.showModal()
@@ -49,7 +61,6 @@ hostModalForm.addEventListener('submit', e => {
     hostModal.close()
 })
 
-
 questions.forEach(question => {
     question.addEventListener('click', (e) => {
         dataRow = e.currentTarget.dataset.row
@@ -65,7 +76,6 @@ questions.forEach(question => {
         possiblePoints = Number(question.textContent)
     })
 })
-
 
 correct.addEventListener('click', () => {
     score += possiblePoints
@@ -104,17 +114,22 @@ const checkCountdown = () => {
     countdownToFinalJeopardy--
 
     if (countdownToFinalJeopardy === 0) {
-        console.log("It's time for final Jeopardy!")
+
+        let maxWage = score > 1000 ? score : 1000
+        const label = document.createElement('label')
+        label.setAttribute('for', 'wager')
+        label.textContent = `Wager between 0 - ${maxWage}`
+
+        dataFromForm.prepend(label)
+
+        wageRange.setAttribute('max', maxWage)
+        wageExact.setAttribute('max', maxWage)
+
+        maxBet = maxWage
+
         finalJeopardyModal.showModal()
     }
 }
-
-const wageRange = document.getElementById('wager-range')
-const wageExact = document.getElementById('wager-exact')
-const wageError = document.getElementById('wage-error')
-
-const minBet = 0
-const maxBet = Number(wageExact.max)
 
 wageRange.addEventListener("input", () => {
     wageExact.value = wageRange.value
@@ -128,17 +143,43 @@ wageExact.addEventListener("input", () => {
 finalJeopardyModal.addEventListener('submit', e => {
     e.preventDefault()
 
-    const currWage = Number(wageExact.value)
+    currWage = Number(wageExact.value)
 
     if (currWage < minBet || currWage > maxBet) {
         showError()
     } else {
         // launch question
         finalJeopardyModal.close()
+
+        const h3 = document.createElement('h3')
+        h3.textContent = `For ${currWage} points...`
+        finalJeopardyQuestionHeader.append(h3)
+
         finalJeopardyQuestionModal.showModal()
+        finalJeopardyWage = currWage
     }
 })
 
+finalJeopardyCorrectBtn.addEventListener('click', () => {
+    score += finalJeopardyWage
+    finalJeopardyQuestionModal.close()
+    finalScore.textContent = score
+    gameOverModal.showModal()
+
+    console.log(gameOverModal)
+
+})
+
+finalJeopardyIncorrectBtn.addEventListener('click', () => {
+    score -= finalJeopardyWage
+    // add modal for final score
+    finalJeopardyQuestionModal.close()
+    finalScore.textContent = score
+    gameOverModal.showModal()
+})
+
+// This is an old function that is no longer applicable
+// However, is the user sees it then something is really fucked up
 const showError = () => {
     wageError.textContent = `Wage must be between 0 and ${maxBet}.`
     wageError.hidden = false
@@ -150,3 +191,44 @@ const clearError = () => {
     wageError.hidden = true
     wageError.classList.remove('invalid')
 }
+
+const gameOverModal = document.getElementById('game-over-modal')
+const finalScore = document.getElementById('final-score')
+const playAgain = document.getElementById('play-again')
+
+playAgain.addEventListener('click', () => {
+    maxBet = 0
+    finalJeopardyWage = 0
+    uiScore.textContent = 0
+    score = 0
+
+    countdownToFinalJeopardy = 2 // change this for final board
+
+    questions.forEach(question => {
+        question.classList.remove('correct')
+        question.classList.remove('incorrect')
+    })
+
+    gameOverModal.close()
+    hostModal.showModal()
+})
+
+const fullScreen = document.getElementById('full-screen')
+fullScreen.textContent = 'Enter full-screen'
+fullScreen.classList.add('enter-full-screen')
+
+fullScreen.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch((err) => {
+            console.error(`No full-screen available foo: ${err.message}`)
+        })
+        fullScreen.textContent = 'Exit full-screen'
+        fullScreen.classList.add('exit-full-screen')
+        fullScreen.classList.remove('enter-full-screen')
+    } else {
+        document.exitFullscreen()
+        fullScreen.textContent = 'Enter full-screen'
+        fullScreen.classList.add('enter-full-screen')
+        fullScreen.classList.remove('exit-full-screen')
+    }
+})

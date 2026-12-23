@@ -59,7 +59,13 @@ What do I need for spacing for the game board
 TV testing
 - how does this look when directly plugged into a tv?
 - sizes and spaces are really important for the older crowd
+    - may modal sizes bigger
 
-To do steps
-- do the logic for the wager points
-- add final score
+Play again
+- reset everything
+    - points
+    - category names
+    - clear out category names inside of host-modal
+    - grab h3's & label inside data-from-form
+        - make them global
+        - remove when they were added

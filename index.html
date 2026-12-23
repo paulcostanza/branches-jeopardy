@@ -163,6 +163,8 @@
                 <p>Total Score</p>
                 <p id="score"></p>
             </div>
+
+            <button id="full-screen"></button>
         </div>
 
     </div>
@@ -174,9 +176,11 @@
             <button class="close-btn">&times;</button>
 
         </div>
-        <div id="correct-incorrect-btns">
-            <button id="correct-btn"><span>Correct</span><span class="symbol">&#10003;</span></button>
-            <button id="incorrect-btn"><span>Incorrect</span><span class="symbol">&times;</span></button>
+        <div class="correct-incorrect-btns" id="correct-incorrect-btns">
+            <button class="correct-btn" id="correct-btn"><span>Correct</span><span
+                    class="symbol">&#10003;</span></button>
+            <button class="incorrect-btn" id="incorrect-btn"><span>Incorrect</span><span
+                    class="symbol">&times;</span></button>
         </div>
 
     </dialog>
@@ -225,10 +229,12 @@
         </div>
 
         <form>
-            <div class="data-from-form">
-                <label for="wager">Wager between 0 - 1000</label>
-                <input id="wager-range" type="range" min="0" max="17800" step="100" value="0" />
-                <input id="wager-exact" type="number" min="0" max="17800" step="100" value="0" size="6" />
+            <div id="data-from-form" class="data-from-form">
+                <!-- <label for="wager">Wager between 0 - 1000</label> -->
+
+                <!-- need to change these input's max attribute -->
+                <input id="wager-range" type="range" min="0" step="100" value="0" />
+                <input id="wager-exact" type="number" min="0" step="100" value="0" size="6" />
                 <p id="wage-error" class="wage-error" hidden>Please enter a number between 0 and 100, or use th slider.
                 </p>
 
@@ -241,13 +247,21 @@
     <dialog id="final-jeopardy-quesiton-modal">
         <div class="final-jeopardy-question-header">
             <h2>Final Jeopardy</h2>
-            <h2>For 100 points...</h2>
 
         </div>
-        <div id="correct-incorrect-btns">
-            <button id="correct-btn"><span>Correct</span><span class="symbol">&#10003;</span></button>
-            <button id="incorrect-btn"><span>Incorrect</span><span class="symbol">&times;</span></button>
+        <div class="correct-incorrect-btns" class="correct-incorrect-btns" id="correct-incorrect-btns">
+            <button class="correct-btn" id="final-jeopardy-correct-btn"><span>Correct</span><span
+                    class="symbol">&#10003;</span></button>
+            <button class="incorrect-btn" id="final-jeopardy-incorrect-btn"><span>Incorrect</span><span
+                    class="symbol">&times;</span></button>
         </div>
+    </dialog>
+
+    <dialog id="game-over-modal" class="game-over-modal">
+        <h2>Game Over</h2>
+        <h3>Final Score: <span id="final-score"></span></h3>
+
+        <button id="play-again">Play again?</button>
     </dialog>
 
 
